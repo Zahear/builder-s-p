@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - BUILDERS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <h2>BUILDERS</h2>
+            <nav class="sidebar-nav">
+                <a href="/student/dashboard" class="active">Dashboard</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2>Student Dashboard</h2>
+                <span>Welcome, <%= user.full_name %></span>
+            </header>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Team Information</h3>
+                    <% if (team) { %>
+                        <p><strong>Team Name:</strong> <%= team.name %></p>
+                        <p><strong>Domain:</strong> <%= team.domain %></p>
+                    <% } else { %>
+                        <p>No team assigned yet.</p>
+                    <% } %>
+                </div>
+                <div class="card">
+                    <h3>Attendance Summary</h3>
+                    <% if (attendance.length > 0) { %>
+                        <ul>
+                            <% attendance.forEach(a => { %>
+                                <li><%= new Date(a.date).toLocaleDateString() %>: <span style="color: var(--antique-gold);"><%= a.status %></span></li>
+                            <% }) %>
+                        </ul>
+                    <% } else { %>
+                        <p>No attendance records found.</p>
+                    <% } %>
+                </div>
+                <div class="card">
+                    <h3>Scores & Progress</h3>
+                    <% if (scores.length > 0) { %>
+                        <% scores.forEach(s => { %>
+                            <p><strong><%= s.category %>:</strong> <%= s.score %> / <%= s.max_score %></p>
+                        <% }) %>
+                    <% } else { %>
+                        <p>No scores recorded yet.</p>
+                    <% } %>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 20px;">
+                <h3>Daily Remarks & Feedback</h3>
+                <% if (remarks.length > 0) { %>
+                    <% remarks.forEach(r => { %>
+                        <p style="margin-bottom: 10px;"><em>"<%= r.remark %>"</em> <br><small style="color: var(--muted-grey);"><%= new Date(r.created_at).toLocaleString() %></small></p>
+                    <% }) %>
+                <% } else { %>
+                    <p>No remarks available.</p>
+                <% } %>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Admin Portal - BUILDERS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <h2>MAIN ADMIN</h2>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="active">Dashboard</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2>Platform Management</h2>
+                <span>Welcome, <%= user.full_name %></span>
+            </header>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Total Colleges</h3>
+                    <p class="stat-number"><%= totalColleges %></p>
+                </div>
+                <div class="card">
+                    <h3>Total Teams</h3>
+                    <p class="stat-number"><%= totalTeams %></p>
+                </div>
+                <div class="card">
+                    <h3>Registered Users</h3>
+                    <p class="stat-number"><%= totalUsers %></p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 30px;">
+                <h3>Colleges Network</h3>
+                <table style="width: 100%; margin-top: 15px; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid var(--dark-gold-border);">
+                            <th style="padding: 10px;">College Name</th>
+                            <th style="padding: 10px;">Code</th>
+                            <th style="padding: 10px;">Alias</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% colleges.forEach(c => { %>
+                            <tr style="border-bottom: 1px solid var(--elevated-black);">
+                                <td style="padding: 10px;"><%= c.name %></td>
+                                <td style="padding: 10px;"><%= c.code %></td>
+                                <td style="padding: 10px;"><%= c.alias %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

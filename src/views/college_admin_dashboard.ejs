@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admin Portal - BUILDERS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <h2>BUILDERS ERP</h2>
+            <nav class="sidebar-nav">
+                <a href="/college-admin/dashboard" class="active">Dashboard</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2>College Admin Portal</h2>
+                <span>Welcome, <%= user.full_name %></span>
+            </header>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Total Teams</h3>
+                    <p class="stat-number"><%= totalTeams %></p>
+                </div>
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <p class="stat-number"><%= totalStudents %></p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 30px;">
+                <h3>College Teams Roster</h3>
+                <table style="width: 100%; margin-top: 15px; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid var(--dark-gold-border);">
+                            <th style="padding: 10px;">Team Name</th>
+                            <th style="padding: 10px;">Domain</th>
+                            <th style="padding: 10px;">Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% teams.forEach(t => { %>
+                            <tr style="border-bottom: 1px solid var(--elevated-black);">
+                                <td style="padding: 10px;"><%= t.name %></td>
+                                <td style="padding: 10px;"><%= t.domain %></td>
+                                <td style="padding: 10px;"><%= new Date(t.created_at).toLocaleDateString() %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

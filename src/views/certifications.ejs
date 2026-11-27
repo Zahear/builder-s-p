@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications - BUILDERS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">BUILDERS</a>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/projects">Projects</a>
+                <a href="/certifications" class="active">Certifications</a>
+                <a href="/events">Events</a>
+                <a href="/contact">Contact</a>
+                <a href="/login" class="btn-outline">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container page-content">
+        <h2>Valuable Certifications (100+)</h2>
+        <p class="subtitle">Validate your technical capabilities with recognized industry credentials.</p>
+        <div class="grid">
+            <% certifications.forEach(c => { %>
+                <div class="card">
+                    <span class="badge-small"><%= c.issuer %></span>
+                    <h3><%= c.title %></h3>
+                    <p><%= c.description %></p>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>

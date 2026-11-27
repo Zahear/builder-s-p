@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - BUILDERS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">BUILDERS</a>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/projects" class="active">Projects</a>
+                <a href="/certifications">Certifications</a>
+                <a href="/events">Events</a>
+                <a href="/contact">Contact</a>
+                <a href="/login" class="btn-outline">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container page-content">
+        <h2>Real-World Projects (25+)</h2>
+        <p class="subtitle">Gain hands-on experience through industry-grade projects.</p>
+        <div class="grid">
+            <% projects.forEach(p => { %>
+                <div class="card">
+                    <span class="badge-small"><%= p.domain %></span>
+                    <h3><%= p.title %></h3>
+                    <p><%= p.description %></p>
+                    <span class="difficulty">Difficulty: <%= p.difficulty %></span>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>
